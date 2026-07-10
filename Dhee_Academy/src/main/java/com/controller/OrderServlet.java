@@ -1,40 +1,36 @@
 package com.controller;
 
+import java.io.IOException;
+import java.sql.Timestamp;
+
+import com.dao.OrderDao;
+import com.daoimplementation.OrderDaoImpl;
+import com.dto.Order;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
 
-/**
- * Servlet implementation class OrderServlet
- */
-@WebServlet("/OrderServlet")
+@WebServlet("/purchase")
 public class OrderServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
 
-    /**
-     * Default constructor. 
-     */
-    public OrderServlet() {
-        // TODO Auto-generated constructor stub
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
+        Order order = new Order();
+
+        order.setStudentId(Integer.parseInt(req.getParameter("studentId")));
+        order.setCourseId(Integer.parseInt(req.getParameter("courseId")));
+        order.setPaymentId(Integer.parseInt(req.getParameter("paymentId")));
+        order.setPurchaseDate(new Timestamp(System.currentTimeMillis()));
+
+        OrderDao dao = new OrderDaoImpl();
+
+        dao.purchaseCourse(order);
+
+        resp.sendRedirect("mycourses.jsp");
     }
-
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
-	}
-
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
-	}
-
 }

@@ -1,12 +1,13 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
-</head>
-<body>
+<nav>
 
-</body>
-</html>
+<a href="dashboard.jsp">Home</a> |
+
+<a href="courses">Courses</a> |
+
+<a href="orders.jsp">My Orders</a> |
+
+<a href="logout">Logout</a>
+
+</nav>
+
+<hr>

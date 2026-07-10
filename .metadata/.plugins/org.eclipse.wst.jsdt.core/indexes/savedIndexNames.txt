@@ -1,5 +1,0 @@
-INDEX VERSION 1.4+C:\Users\Lenovo\OneDrive\Desktop\projectdheapp\Dhee-App\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
-911044965.index
-1986546833.index
-2135923741.index
-1863505046.index
